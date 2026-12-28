@@ -1,15 +1,46 @@
-.cosmo span { animation: shimmer 10s ease-in-out infinite; }
-.cosmo span:nth-child(2) { animation-delay: -8s; }
-.cosmo span:nth-child(3) { animation-delay: -6s; }
-.cosmo span:nth-child(4) { animation-delay: -4s; }
-.cosmo span:nth-child(5) { animation-delay: -2s; }
-@keyframes shimmer {
-    0%, 30%, 47%, 80%, 100% { color: var(--lilac); }
-    14% { color: var(--mint); }
-    63% { color: var(--blue); }
+.cosmo span {
+    animation: shimmer 10s ease-in-out infinite;
 }
 
-.geometry { pointer-events: none; }
+.cosmo span:nth-child(2) {
+    animation-delay: -8s;
+}
+
+.cosmo span:nth-child(3) {
+    animation-delay: -6s;
+}
+
+.cosmo span:nth-child(4) {
+    animation-delay: -4s;
+}
+
+.cosmo span:nth-child(5) {
+    animation-delay: -2s;
+}
+
+@keyframes shimmer {
+
+    0%,
+    30%,
+    47%,
+    80%,
+    100% {
+        color: var(--lilac);
+    }
+
+    14% {
+        color: var(--mint);
+    }
+
+    63% {
+        color: var(--blue);
+    }
+}
+
+.geometry {
+    pointer-events: none;
+}
+
 .geometry .sprite::after {
     content: "";
     position: absolute;
@@ -20,14 +51,40 @@
     background-size: 100% 100%;
     animation: light 4.5s step-end infinite;
 }
-.triangle::after { background-image: url("../assets/motion/triangle-fill.svg"); }
-.circle::after { background-image: url("../assets/motion/circle-fill.svg"); }
-.square::after { background-image: url("../assets/motion/square-fill.svg"); }
-.triangle.third::after, .circle.second::after, .square.first::after { animation-delay: -3s; }
-.triangle.first::after, .circle.third::after, .square.second::after { animation-delay: -1.5s; }
+
+.triangle::after {
+    background-image: url("../assets/motion/triangle-fill.svg");
+}
+
+.circle::after {
+    background-image: url("../assets/motion/circle-fill.svg");
+}
+
+.square::after {
+    background-image: url("../assets/motion/square-fill.svg");
+}
+
+.triangle.third::after,
+.circle.second::after,
+.square.first::after {
+    animation-delay: -3s;
+}
+
+.triangle.first::after,
+.circle.third::after,
+.square.second::after {
+    animation-delay: -1.5s;
+}
+
 @keyframes light {
-    0% { opacity: 1; }
-    33.333333%, 100% { opacity: 0; }
+    0% {
+        opacity: 1;
+    }
+
+    33.333333%,
+    100% {
+        opacity: 0;
+    }
 }
 
 .pick {
@@ -42,11 +99,29 @@
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
 }
-.pick:focus + .outline { outline: 2px dashed var(--blue); outline-offset: 2px; }
-.pick:focus:not(:focus-visible) + .outline { outline: none; }
-.outline { pointer-events: none; background-size: 100% 100%; }
-.outline.intro-apple { background-image: url("../assets/motion/intro-apple-outline.svg"); }
-.outline.intro-pear { background-image: url("../assets/motion/intro-pear-outline.svg"); }
+
+.pick:focus+.outline {
+    outline: 2px dashed var(--blue);
+    outline-offset: 2px;
+}
+
+.pick:focus:not(:focus-visible)+.outline {
+    outline: none;
+}
+
+.outline {
+    pointer-events: none;
+    background-size: 100% 100%;
+}
+
+.outline.intro-apple {
+    background-image: url("../assets/motion/intro-apple-outline.svg");
+}
+
+.outline.intro-pear {
+    background-image: url("../assets/motion/intro-pear-outline.svg");
+}
+
 .outline i {
     position: absolute;
     width: 100%;
@@ -55,57 +130,134 @@
     top: 0;
     background: var(--picture) center / 100% 100% no-repeat;
 }
-.outline i:first-child, .pick:checked + .outline i:last-child {
+
+.outline i:first-child,
+.pick:checked+.outline i:last-child {
     opacity: 1;
     transition: opacity .13s ease-out 2s;
 }
-.outline i:last-child, .pick:checked + .outline i:first-child {
+
+.outline i:last-child,
+.pick:checked+.outline i:first-child {
     opacity: 0;
     transition: none;
 }
-.outline + .label, .outline + .label span {
+
+.outline+.label,
+.outline+.label span {
     display: block;
     transition: transform .22s cubic-bezier(.3, 0, .3, 1.45);
 }
-.outline + .label span { transition-delay: .14s; }
-.pick:checked + .outline + .label { transform: translate(.09em, -.13em); }
-.pick:checked + .outline + .label span { transform: translate(-.09em, .13em); }
 
-.intro > .big-apple {
+.outline+.label span {
+    transition-delay: .14s;
+}
+
+.pick:checked+.outline+.label {
+    transform: translate(.09em, -.13em);
+}
+
+.pick:checked+.outline+.label span {
+    transform: translate(-.09em, .13em);
+}
+
+.intro>.big-apple {
     pointer-events: none;
     z-index: 1;
     top: calc(100% + 100% * var(--y) / var(--scene-h));
 }
+
 @media (max-width: 640px) {
-    .intro > .big-apple {
+    .intro>.big-apple {
         top: calc(50% + 50% * var(--y) / var(--scene-h));
         height: calc(50% * var(--h) / var(--scene-h));
     }
 }
+
 .big-apple g {
     animation: assemble 7.2s step-end infinite;
     animation-delay: calc(var(--step) * .085s - 3.2s);
 }
+
 @keyframes assemble {
-    0%, 60% { visibility: visible; }
-    61%, 100% { visibility: hidden; }
+
+    0%,
+    60% {
+        visibility: visible;
+    }
+
+    61%,
+    100% {
+        visibility: hidden;
+    }
 }
 
-.words .label { animation: glitch 6s step-end infinite; }
-.words .pear-1, .words .apple-3 { animation-delay: -4.9s; }
-.words .fig-1, .words .pear-3 { animation-delay: -3.6s; }
-.words .apple-2, .words .fig-3 { animation-delay: -2.7s; }
-.words .pear-2, .words .fig-4 { animation-delay: -1.8s; }
-.words .fig-2, .words .pear-4 { animation-delay: -.9s; }
+.words .label,
+.slogan {
+    animation: glitch 6s step-end infinite;
+}
+
+.words .pear-1,
+.words .apple-3 {
+    animation-delay: -4.9s;
+}
+
+.words .fig-1,
+.words .pear-3 {
+    animation-delay: -3.6s;
+}
+
+.words .apple-2,
+.words .fig-3 {
+    animation-delay: -2.7s;
+}
+
+.words .pear-2,
+.words .fig-4 {
+    animation-delay: -1.8s;
+}
+
+.words .fig-2,
+.words .pear-4 {
+    animation-delay: -.9s;
+}
+
 @keyframes glitch {
-    0%, 14%, 74%, 100% { transform: none; }
-    8%   { transform: translate(.075em, 0); }
-    9.5% { transform: translate(-.045em, .04em); }
-    11%  { transform: translate(.025em, -.02em); }
-    12%  { transform: none; }
-    13%  { transform: translate(-.025em, 0); }
-    71%  { transform: translate(-.05em, 0); }
-    72%  { transform: translate(.03em, 0); }
+
+    0%,
+    14%,
+    74%,
+    100% {
+        transform: none;
+    }
+
+    8% {
+        transform: translate(.075em, 0);
+    }
+
+    9.5% {
+        transform: translate(-.045em, .04em);
+    }
+
+    11% {
+        transform: translate(.025em, -.02em);
+    }
+
+    12% {
+        transform: none;
+    }
+
+    13% {
+        transform: translate(-.025em, 0);
+    }
+
+    71% {
+        transform: translate(-.05em, 0);
+    }
+
+    72% {
+        transform: translate(.03em, 0);
+    }
 }
 
 .fruits .track {
@@ -114,29 +266,62 @@
     justify-content: flex-start;
     animation: conveyor 3.6s linear infinite;
 }
+
 .fruits .track span {
     width: calc(100% / 18);
     background-size: auto 100%;
 }
+
 @keyframes conveyor {
-    from { transform: translateX(-16.666667%); }
-    to { transform: translateX(0); }
-}
-.arrows .up, .arrows .down { animation: bob 1.55s ease-in-out infinite; }
-.arrows .up { --lift: -50%; }
-.arrows .down { --lift: 50%; }
-@keyframes bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(var(--lift)); }
+    from {
+        transform: translateX(-16.666667%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
 }
 
-.credit { display: flex; }
+.arrows .up,
+.arrows .down {
+    animation: bob 1.55s ease-in-out infinite;
+}
+
+.arrows .up {
+    --lift: -50%;
+}
+
+.arrows .down {
+    --lift: 50%;
+}
+
+@keyframes bob {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(var(--lift));
+    }
+}
+
+.credit {
+    display: flex;
+}
+
 .credit span {
     flex: none;
     padding-right: 1.68em;
     animation: read 11s linear infinite;
 }
-@keyframes read { to { transform: translateX(-100%); } }
+
+@keyframes read {
+    to {
+        transform: translateX(-100%);
+    }
+}
 
 .maze {
     --lap: 18s;
@@ -144,6 +329,7 @@
     --inside: calc(var(--scene-w) - 2 * var(--rim));
     --distance: calc(var(--inside) + var(--diameter));
 }
+
 .course {
     position: absolute;
     left: calc(100% * var(--rim) / var(--scene-w));
@@ -153,6 +339,7 @@
     overflow: hidden;
     pointer-events: none;
 }
+
 .runner {
     position: absolute;
     left: calc(-100% * var(--diameter) / var(--inside));
@@ -160,20 +347,43 @@
     height: 100%;
     animation: route var(--lap) linear infinite;
 }
+
 .runner .player {
     left: 0;
     width: calc(100% * var(--diameter) / var(--distance));
     height: calc(100% * var(--diameter) / var(--scene-h));
     animation: lanes var(--lap) step-end infinite;
 }
+
 @keyframes route {
-    0%, 66.666667% { transform: translateX(0); }
-    33.333333%, 100% { transform: translateX(100%); }
+
+    0%,
+    66.666667% {
+        transform: translateX(0);
+    }
+
+    33.333333%,
+    100% {
+        transform: translateX(100%);
+    }
 }
+
 @keyframes lanes {
-    0% { top: var(--first); transform: scaleX(1); }
-    33.333333% { top: var(--second); transform: scaleX(-1); }
-    66.666667%, 100% { top: var(--third); transform: scaleX(1); }
+    0% {
+        top: var(--first);
+        transform: scaleX(1);
+    }
+
+    33.333333% {
+        top: var(--second);
+        transform: scaleX(-1);
+    }
+
+    66.666667%,
+    100% {
+        top: var(--third);
+        transform: scaleX(1);
+    }
 }
 
 .player i {
@@ -186,16 +396,36 @@
     opacity: 0;
     animation: bite var(--lap) step-end infinite;
 }
-.prizes .sprite { animation: eaten var(--lap) step-end infinite; }
-.player i, .prizes .sprite { animation-delay: var(--hit); }
+
+.prizes .sprite {
+    animation: eaten var(--lap) step-end infinite;
+}
+
+.player i,
+.prizes .sprite {
+    animation-delay: var(--hit);
+}
 
 @keyframes eaten {
-    0% { opacity: 0; }
-    11.111111%, 100% { opacity: 1; }
+    0% {
+        opacity: 0;
+    }
+
+    11.111111%,
+    100% {
+        opacity: 1;
+    }
 }
+
 @keyframes bite {
-    0% { opacity: 1; }
-    1.111111%, 100% { opacity: 0; }
+    0% {
+        opacity: 1;
+    }
+
+    1.111111%,
+    100% {
+        opacity: 0;
+    }
 }
 
 .maze {
@@ -203,12 +433,36 @@
     --second: 41.586538%;
     --third: 65.264423%;
 }
-.prizes span:nth-child(1), .player i:nth-child(1) { --hit: 0.6362s; }
-.prizes span:nth-child(2), .player i:nth-child(2) { --hit: 4.2623s; }
-.prizes span:nth-child(3), .player i:nth-child(3) { --hit: 7.7822s; }
-.prizes span:nth-child(4), .player i:nth-child(4) { --hit: 9.7420s; }
-.prizes span:nth-child(5), .player i:nth-child(5) { --hit: 6.6524s; }
-.prizes span:nth-child(6), .player i:nth-child(6) { --hit: 14.8129s; }
+
+.prizes span:nth-child(1),
+.player i:nth-child(1) {
+    --hit: 0.6362s;
+}
+
+.prizes span:nth-child(2),
+.player i:nth-child(2) {
+    --hit: 4.2623s;
+}
+
+.prizes span:nth-child(3),
+.player i:nth-child(3) {
+    --hit: 7.7822s;
+}
+
+.prizes span:nth-child(4),
+.player i:nth-child(4) {
+    --hit: 9.7420s;
+}
+
+.prizes span:nth-child(5),
+.player i:nth-child(5) {
+    --hit: 6.6524s;
+}
+
+.prizes span:nth-child(6),
+.player i:nth-child(6) {
+    --hit: 14.8129s;
+}
 
 @media (max-width: 1151px) {
     .maze {
@@ -216,12 +470,36 @@
         --second: 47.265625%;
         --third: 70.833333%;
     }
-    .prizes span:nth-child(1), .player i:nth-child(1) { --hit: 0.6330s; }
-    .prizes span:nth-child(2), .player i:nth-child(2) { --hit: 4.1655s; }
-    .prizes span:nth-child(3), .player i:nth-child(3) { --hit: 7.8377s; }
-    .prizes span:nth-child(4), .player i:nth-child(4) { --hit: 9.7761s; }
-    .prizes span:nth-child(5), .player i:nth-child(5) { --hit: 6.4206s; }
-    .prizes span:nth-child(6), .player i:nth-child(6) { --hit: 14.7711s; }
+
+    .prizes span:nth-child(1),
+    .player i:nth-child(1) {
+        --hit: 0.6330s;
+    }
+
+    .prizes span:nth-child(2),
+    .player i:nth-child(2) {
+        --hit: 4.1655s;
+    }
+
+    .prizes span:nth-child(3),
+    .player i:nth-child(3) {
+        --hit: 7.8377s;
+    }
+
+    .prizes span:nth-child(4),
+    .player i:nth-child(4) {
+        --hit: 9.7761s;
+    }
+
+    .prizes span:nth-child(5),
+    .player i:nth-child(5) {
+        --hit: 6.4206s;
+    }
+
+    .prizes span:nth-child(6),
+    .player i:nth-child(6) {
+        --hit: 14.7711s;
+    }
 }
 
 @media (max-width: 640px) {
@@ -232,44 +510,149 @@
         --third: 51.161202%;
         --fourth: 71.789617%;
     }
-    .prizes span:nth-child(1), .player i:nth-child(1) { --hit: 0.4542s; }
-    .prizes span:nth-child(2), .player i:nth-child(2) { --hit: 2.5865s; }
-    .prizes span:nth-child(3), .player i:nth-child(3) { --hit: 5.2591s; }
-    .prizes span:nth-child(4), .player i:nth-child(4) { --hit: 8.4275s; }
-    .prizes span:nth-child(5), .player i:nth-child(5) { --hit: 10.6756s; }
-    .prizes span:nth-child(6), .player i:nth-child(6) { --hit: 12.8137s; }
 
-    .runner { animation-name: route-phone; }
-    .runner .player { animation-name: lanes-phone; }
-    .prizes .sprite { animation-name: eaten-phone; }
-    .player i { animation-name: bite-phone; }
+    .prizes span:nth-child(1),
+    .player i:nth-child(1) {
+        --hit: 0.4542s;
+    }
+
+    .prizes span:nth-child(2),
+    .player i:nth-child(2) {
+        --hit: 2.5865s;
+    }
+
+    .prizes span:nth-child(3),
+    .player i:nth-child(3) {
+        --hit: 5.2591s;
+    }
+
+    .prizes span:nth-child(4),
+    .player i:nth-child(4) {
+        --hit: 8.4275s;
+    }
+
+    .prizes span:nth-child(5),
+    .player i:nth-child(5) {
+        --hit: 10.6756s;
+    }
+
+    .prizes span:nth-child(6),
+    .player i:nth-child(6) {
+        --hit: 12.8137s;
+    }
+
+    .runner {
+        animation-name: route-phone;
+    }
+
+    .runner .player {
+        animation-name: lanes-phone;
+    }
+
+    .prizes .sprite {
+        animation-name: eaten-phone;
+    }
+
+    .player i {
+        animation-name: bite-phone;
+    }
+
     @keyframes route-phone {
-        0%, 50%, 100% { transform: translateX(0); }
-        25%, 75% { transform: translateX(100%); }
+
+        0%,
+        50%,
+        100% {
+            transform: translateX(0);
+        }
+
+        25%,
+        75% {
+            transform: translateX(100%);
+        }
     }
+
     @keyframes lanes-phone {
-        0% { top: var(--first); transform: scaleX(1); }
-        25% { top: var(--second); transform: scaleX(-1); }
-        50% { top: var(--third); transform: scaleX(1); }
-        75%, 100% { top: var(--fourth); transform: scaleX(-1); }
+        0% {
+            top: var(--first);
+            transform: scaleX(1);
+        }
+
+        25% {
+            top: var(--second);
+            transform: scaleX(-1);
+        }
+
+        50% {
+            top: var(--third);
+            transform: scaleX(1);
+        }
+
+        75%,
+        100% {
+            top: var(--fourth);
+            transform: scaleX(-1);
+        }
     }
+
     @keyframes eaten-phone {
-        0% { opacity: 0; }
-        12.5%, 100% { opacity: 1; }
+        0% {
+            opacity: 0;
+        }
+
+        12.5%,
+        100% {
+            opacity: 1;
+        }
     }
+
     @keyframes bite-phone {
-        0% { opacity: 1; }
-        1.25%, 100% { opacity: 0; }
+        0% {
+            opacity: 1;
+        }
+
+        1.25%,
+        100% {
+            opacity: 0;
+        }
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cosmo span, .geometry .sprite::after, .big-apple g, .words .label,
-    .fruits .track, .arrows span, .credit span, .runner, .runner .player,
-    .player i, .prizes .sprite { animation: none; }
-    .geometry .sprite::after { opacity: 0; }
-    .triangle.second::after, .circle.first::after, .square.third::after { opacity: 1; }
-    .runner { transform: translateX(44%); }
-    .runner .player { top: var(--first); }
-    .pick:checked + .outline + .label, .pick:checked + .outline + .label span { transform: none; }
+
+    .cosmo span,
+    .geometry .sprite::after,
+    .big-apple g,
+    .words .label,
+    .fruits .track,
+    .arrows span,
+    .credit span,
+    .runner,
+    .runner .player,
+    .player i,
+    .prizes .sprite {
+        animation: none;
+    }
+
+    .geometry .sprite::after {
+        opacity: 0;
+    }
+
+    .triangle.second::after,
+    .circle.first::after,
+    .square.third::after {
+        opacity: 1;
+    }
+
+    .runner {
+        transform: translateX(44%);
+    }
+
+    .runner .player {
+        top: var(--first);
+    }
+
+    .pick:checked+.outline+.label,
+    .pick:checked+.outline+.label span {
+        transform: none;
+    }
 }
