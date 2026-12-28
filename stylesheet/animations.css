@@ -629,7 +629,8 @@
     .runner,
     .runner .player,
     .player i,
-    .prizes .sprite {
+    .prizes .sprite,
+    .slogan {
         animation: none;
     }
 
