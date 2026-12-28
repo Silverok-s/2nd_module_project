@@ -24,7 +24,6 @@ button, input, textarea, select {
     font: inherit;
 }
 
-/* Фирменное начертание сохраняется и на отдельных буквах заголовка. */
 .cover h1, .cover .cosmo, .cover .cosmo span, .cover .farm, .cover .slogan {
     font-family: "Press Start 2P", monospace;
     font-style: normal;
