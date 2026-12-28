@@ -5,16 +5,428 @@
 body {
     min-height: 100vh;
     line-height: 1.5;
+    background: #060509;
+    color: #dacdfb;
+    -webkit-text-size-adjust: 100%;
 }
 
 .site {
     position: relative;
     width: 100%;
     min-height: 100vh;
-    margin-inline: auto;
+    margin: 0 auto;
+    --blue: #b8dbf3;
+    --lilac: #dacdfb;
+    --mint: #abf0d8;
 }
 
 img, svg, video {
     max-width: 100%;
     height: auto;
+}
+
+/* Размер сцены задаёт пропорция фрейма. Координаты ниже — в единицах Figma.
+   Все слои масштабируются от ширины страницы без привязки к высоте окна. */
+.intro, .scene {
+    position: relative;
+}
+
+.scene {
+    width: 100%;
+    overflow: hidden;
+}
+
+.scene::before {
+    content: "";
+    display: block;
+    padding-top: calc(100% * var(--scene-h) / var(--scene-w));
+}
+
+.frame, .rule, .sprite, .label, .wall, .trail,
+.cosmo, .farm, .slogan {
+    position: absolute;
+    left: calc(100% * var(--x) / var(--scene-w));
+    top: calc(100% * var(--y) / var(--scene-h));
+}
+
+.frame, .rule, .sprite, .wall, .trail {
+    width: calc(100% * var(--w) / var(--scene-w));
+    height: calc(100% * var(--h) / var(--scene-h));
+}
+
+/* Надписи редактируются в index.html. В подписи сохраняем пробелы между повторами. */
+.label {
+    font-family: "Pixel Cyr", "Press Start 2P", monospace;
+    font-size: calc(var(--size) * var(--unit));
+    line-height: 1;
+    white-space: pre;
+    text-rendering: geometricPrecision;
+}
+
+.apple-text { color: var(--lilac); }
+.pear-text { color: var(--mint); }
+.fig-text, .credit { color: var(--blue); }
+.credit {
+    overflow: hidden;
+    width: calc(var(--length) * 1em);
+}
+
+.sprite, .track span {
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.frame {
+    --x: var(--edge);
+    --y: var(--edge);
+    --w: calc(var(--scene-w) - 2 * var(--edge));
+    --h: calc(var(--scene-h) - 2 * var(--edge));
+    box-shadow: inset 0 0 0 calc(1.5 * var(--unit)) rgba(219, 218, 228, .85);
+}
+
+/* Обложка */
+.cosmo, .farm, .slogan {
+    line-height: 1;
+    font-size: calc(var(--size) * var(--unit));
+    white-space: nowrap;
+    font-weight: 400;
+}
+
+.cosmo { color: var(--lilac); }
+.farm { color: var(--blue); }
+.slogan { color: var(--mint); }
+.rule { background: rgba(219, 218, 228, .85); }
+
+.geometry {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.geometry .frame, .extra { display: none; }
+.geometry .sprite { --w: var(--symbol); --h: var(--symbol); }
+.geometry .first { --y: var(--row); }
+.geometry .second { --y: calc(var(--row) + var(--step)); }
+.geometry .third { --y: calc(var(--row) + 2 * var(--step)); }
+
+/* Витрина и ленты */
+.harvest .frame {
+    box-shadow: inset 0 0 0 calc(1.4 * var(--unit)) rgba(228, 228, 239, .86);
+}
+
+.strip { overflow: hidden; }
+.track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    margin: 0 calc(var(--side) * 100% / var(--w));
+}
+
+.track span {
+    flex: none;
+    width: calc(var(--item) * 100% / (var(--w) - 2 * var(--side)));
+    height: calc(var(--item-h) * 100% / var(--h));
+}
+
+.fruits { --item-h: var(--fruit); }
+
+.arrows {
+    --side: calc(var(--w) / (2 * var(--slots)) - var(--item) / 2);
+    --item-h: calc(var(--item) * .7);
+}
+
+/* Лабиринт. Стенки и точки остаются отдельными элементами. */
+.maze .frame {
+    box-shadow: inset 0 0 0 calc(1.4 * var(--unit)) #dbdbe8;
+}
+
+.wall { box-shadow: inset 0 0 0 calc(var(--outer) * var(--unit)) currentColor; }
+.wall::after {
+    content: "";
+    position: absolute;
+    top: calc(100% * var(--gap) / var(--h));
+    bottom: calc(100% * var(--gap) / var(--h));
+    left: calc(100% * var(--gap) / var(--w));
+    right: calc(100% * var(--gap) / var(--w));
+    box-shadow: inset 0 0 0 calc(var(--inner) * var(--unit)) currentColor;
+}
+
+.prizes .sprite { --w: var(--fruit); --h: var(--fruit); }
+.trail {
+    --x: 0;
+    --w: var(--scene-w);
+    --h: var(--dot);
+    color: var(--mint);
+}
+
+.trail:nth-child(even) { color: var(--blue); }
+.trail i {
+    position: absolute;
+    left: calc(100% * (var(--start) + var(--index) * var(--stride)) / var(--scene-w));
+    width: calc(100% * var(--dot) / var(--scene-w));
+    height: 100%;
+    background: currentColor;
+}
+
+.trail i:nth-child(1) { --index: 0; }
+.trail i:nth-child(2) { --index: 1; }
+.trail i:nth-child(3) { --index: 4; }
+.trail i:nth-child(4) { --index: 5; }
+.trail i:nth-child(5) { --index: 8; }
+.trail i:nth-child(6) { --index: 9; }
+.trail i:nth-child(7) { --index: 12; }
+.trail i:nth-child(8) { --index: 13; }
+.trail i:nth-child(9) { --index: 16; }
+
+/* Компьютер · 1280 × 832 */
+.site {
+    --scene-w: 1280;
+    --scene-h: 832;
+    --unit: calc(100vw / 1280);
+    --edge: 21;
+    --fruit: 78;
+}
+
+.intro-apple { --picture: url("../assets/desktop/intro-apple.svg"); }
+.intro-pear { --picture: url("../assets/desktop/intro-pear.svg"); }
+.triangle { background-image: url("../assets/desktop/triangle.svg"); }
+.circle { background-image: url("../assets/desktop/circle.svg"); }
+.square { background-image: url("../assets/desktop/square.svg"); }
+.apple { background-image: url("../assets/desktop/apple.svg"); }
+.pear { background-image: url("../assets/desktop/pear.svg"); }
+.fig { background-image: url("../assets/desktop/fig.svg"); }
+.player { background-image: url("../assets/desktop/player.svg"); }
+.up { background-image: url("../assets/desktop/up.svg"); }
+.down { background-image: url("../assets/desktop/down.svg"); }
+
+.cosmo { --x: 64; --y: 51; --size: 236; }
+.farm { --x: 905; --y: 294; --size: 83; }
+.slogan { --x: 66; --y: 317; --size: 28; }
+.horizontal { --x: 21; --y: 408; --w: 1238; --h: 1.5; }
+.vertical { --x: 405; --y: 409; --w: 1.5; --h: 402; }
+.intro-apple { --x: 56; --y: 433; --w: 148.324; --h: 159.311; }
+.intro-pear { --x: 220; --y: 626; --w: 148.324; --h: 159.311; }
+.apple-label { --x: 217; --y: 492.041; --size: 46.152; }
+.pear-label { --x: 61; --y: 683.928; --size: 46.274; }
+
+.geometry { --symbol: 124.16; --row: 414; --step: 134; }
+.triangle { --x: 485; }
+.circle { --x: 770; }
+.square { --x: 1055; }
+.big-apple { --x: 62; --y: 53; --w: 492.66; --h: 492.66; }
+
+.showcase { --h: 561; }
+.fruits { --y: 591; --h: 118; --slots: 14; }
+.arrows { --y: 716; --h: 95; --slots: 12; --item: 53; }
+
+.apple-1 { --x: 595; --y: 51.762; --size: 114.932; }
+.apple-2 { --x: 1023; --y: 474.453; --size: 56.573; }
+.pear-1 { --x: 915; --y: 229.025; --size: 103.777; }
+.pear-2 { --x: 1069; --y: 50.171; --size: 50.357; }
+.fig-1 { --x: 619; --y: 393.357; --size: 109.938; }
+.fig-2 { --x: 587; --y: 229.357; --size: 55.59; }
+
+.wall { --outer: 3; --inner: 1.6; --gap: 10; }
+.wall:nth-child(1) { --x: 63; --y: 56; --w: 212.336; --h: 100; color: var(--blue); }
+.wall:nth-child(2) { --x: 376.888; --y: 56; --w: 212.336; --h: 100; color: var(--lilac); }
+.wall:nth-child(3) { --x: 690.776; --y: 56; --w: 212.336; --h: 100; color: var(--mint); }
+.wall:nth-child(4) { --x: 1004.664; --y: 56; --w: 212.336; --h: 100; color: var(--blue); }
+.wall:nth-child(5) { --x: 93; --y: 274; --w: 230.8; --h: 60; color: var(--blue); }
+.wall:nth-child(6) { --x: 489.98; --y: 274; --w: 288.5; --h: 60; color: var(--lilac); }
+.wall:nth-child(7) { --x: 928.5; --y: 274; --w: 230.8; --h: 60; color: var(--mint); }
+.wall:nth-child(8) { --x: 132.24; --y: 450; --w: 207.72; --h: 58; color: var(--blue); }
+.wall:nth-child(9) { --x: 443.82; --y: 450; --w: 311.58; --h: 58; color: var(--mint); }
+.wall:nth-child(10) { --x: 882.34; --y: 450; --w: 253.88; --h: 58; color: var(--lilac); }
+
+.dots { --dot: 4.3; --start: 86; --stride: 69; }
+.trail:nth-child(1) { --y: 230; }
+.trail:nth-child(2) { --y: 369; }
+.trail:nth-child(3) { --y: 428; }
+.trail:nth-child(4) { --y: 556; }
+.trail:nth-child(5) { --y: 624; }
+
+.maze { --diameter: 98; }
+.prizes span:nth-child(1) { --x: 155; --y: 181; }
+.prizes span:nth-child(2) { --x: 956; --y: 181; }
+.prizes span:nth-child(3) { --x: 797; --y: 356; }
+.prizes span:nth-child(4) { --x: 357; --y: 356; }
+.prizes span:nth-child(5) { --x: 1048; --y: 358; }
+.prizes span:nth-child(6) { --x: 634; --y: 553; }
+.credit { --x: 41; --y: 747.84; --size: 48; --length: 24.253; }
+
+@media (max-width: 1151px) {
+    /* Планшет · 1024 × 768 */
+    .site {
+        --scene-w: 1024;
+        --scene-h: 768;
+        --unit: calc(100vw / 1024);
+        --edge: 21;
+        --fruit: 72;
+    }
+
+    .intro-apple { --picture: url("../assets/tablet/intro-apple.svg"); }
+    .intro-pear { --picture: url("../assets/tablet/intro-pear.svg"); }
+    .triangle { background-image: url("../assets/tablet/triangle.svg"); }
+    .circle { background-image: url("../assets/tablet/circle.svg"); }
+    .square { background-image: url("../assets/tablet/square.svg"); }
+    .apple { background-image: url("../assets/tablet/apple.svg"); }
+    .pear { background-image: url("../assets/tablet/pear.svg"); }
+    .fig { background-image: url("../assets/tablet/fig.svg"); }
+    .player { background-image: url("../assets/tablet/player.svg"); }
+
+    .cosmo { --x: 65; --y: 55; --size: 183; }
+    .farm { --x: 678; --y: 253; --size: 75; }
+    .slogan { --x: 65; --y: 277; --size: 22; }
+    .horizontal { --x: 21; --y: 376; --w: 982; --h: 1.5; }
+    .vertical { --x: 325; --y: 377; --w: 1.5; --h: 370; }
+    .intro-apple { --x: 41; --y: 393; --w: 136.321; --h: 146.419; }
+    .intro-pear { --x: 172; --y: 577; --w: 136.321; --h: 146.419; }
+    .apple-label { --x: 183; --y: 451.724; --size: 34.539; }
+    .pear-label { --x: 54; --y: 632.38; --size: 37.087; }
+
+    .geometry { --symbol: 110.075; --row: 384; --step: 123; }
+    .triangle { --x: 383; }
+    .circle { --x: 609; }
+    .square { --x: 835; }
+    .big-apple { --x: 44; --y: 73; --w: 421.245; --h: 421.245; }
+
+    .showcase { --h: 537; }
+    .fruits { --y: 565; --h: 92; --slots: 14; }
+    .arrows { --y: 664; --h: 83; --slots: 10; --item: 53; }
+    .arrows span:nth-child(n+11) { display: none; }
+
+    .apple-1 { --x: 514; --y: 71.156; --size: 85.157; }
+    .apple-2 { --x: 802; --y: 449.397; --size: 47.938; }
+    .pear-1 { --x: 741; --y: 222.442; --size: 77.237; }
+    .pear-2 { --x: 851; --y: 46.501; --size: 39.129; }
+    .fig-1 { --x: 518; --y: 366.786; --size: 84.472; }
+    .fig-2 { --x: 505; --y: 215.786; --size: 43.168; }
+
+    .wall:nth-child(1) { --x: 63; --y: 56; --w: 165.232; --h: 100; }
+    .wall:nth-child(2) { --x: 307.256; --y: 56; --w: 165.232; --h: 100; }
+    .wall:nth-child(3) { --x: 551.512; --y: 56; --w: 165.232; --h: 100; }
+    .wall:nth-child(4) { --x: 795.768; --y: 56; --w: 165.232; --h: 100; }
+    .wall:nth-child(5) { --x: 93; --y: 274; --w: 179.6; --h: 60; }
+    .wall:nth-child(6) { --x: 395.26; --y: 274; --w: 224.5; --h: 60; }
+    .wall:nth-child(7) { --x: 736.5; --y: 274; --w: 179.6; --h: 60; }
+    .wall:nth-child(8) { --x: 116.88; --y: 450; --w: 161.64; --h: 58; }
+    .wall:nth-child(9) { --x: 359.34; --y: 450; --w: 242.46; --h: 58; }
+    .wall:nth-child(10) { --x: 700.58; --y: 450; --w: 197.56; --h: 58; }
+
+    .dots { --dot: 4.3; --start: 86; --stride: 53; }
+    .trail:nth-child(1) { --y: 230; }
+    .trail:nth-child(2) { --y: 369; }
+    .trail:nth-child(3) { --y: 428; }
+    .trail:nth-child(4) { --y: 556; }
+    .trail:nth-child(5) { --y: 624; }
+
+    .maze { --diameter: 88; }
+    .prizes span:nth-child(1) { --x: 127; --y: 181; }
+    .prizes span:nth-child(2) { --x: 750.96; --y: 182.5; }
+    .prizes span:nth-child(3) { --x: 615; --y: 371; }
+    .prizes span:nth-child(4) { --x: 266.04; --y: 370.5; }
+    .prizes span:nth-child(5) { --x: 867; --y: 371; }
+    .prizes span:nth-child(6) { --x: 503; --y: 552; }
+    .credit { --x: 35; --y: 682.84; --size: 48; --length: 19.355; }
+}
+
+@media (max-width: 640px) {
+    /* Телефон · 402 × 874 */
+    .site {
+        --scene-w: 402;
+        --scene-h: 874;
+        --unit: calc(100vw / 402);
+        --edge: 11;
+        --fruit: 57;
+    }
+    .geometry { position: relative; }
+    .geometry .frame, .extra { display: block; }
+    .vertical { display: none; }
+    .maze { --scene-h: 732; }
+
+    .intro-apple { --picture: url("../assets/mobile/intro-apple.svg"); }
+    .intro-pear { --picture: url("../assets/mobile/intro-pear.svg"); }
+    .triangle { background-image: url("../assets/mobile/triangle.svg"); }
+    .circle { background-image: url("../assets/mobile/circle.svg"); }
+    .square { background-image: url("../assets/mobile/square.svg"); }
+    .apple { background-image: url("../assets/mobile/apple.svg"); }
+    .pear { background-image: url("../assets/mobile/pear.svg"); }
+    .fig { background-image: url("../assets/mobile/fig.svg"); }
+    .player { background-image: url("../assets/mobile/player.svg"); }
+    .up { background-image: url("../assets/mobile/up.svg"); }
+    .down { background-image: url("../assets/mobile/down.svg"); }
+
+    .cosmo { --x: 30; --y: 48; --size: 70; }
+    .farm { --x: 155; --y: 134; --size: 55; }
+    .slogan { --x: 32; --y: 233; --size: 16; }
+    .horizontal { --x: 10; --y: 291; --w: 380; --h: 1.5; }
+    .intro-apple { --x: 31; --y: 339; --w: 217.28; --h: 227.36; }
+    .intro-pear { --x: 139; --y: 587; --w: 223.3; --h: 242; }
+    .apple-label { --x: 242; --y: 326.08; --size: 36.326; }
+    .pear-label { --x: 39; --y: 634.693; --size: 36.747; }
+
+    .geometry { --symbol: 81.4; --row: 30; --step: 115; }
+    .triangle { --x: 36; }
+    .circle { --x: 156; }
+    .square { --x: 284; }
+    .circle.third { --x: 160; }
+    .big-apple { --x: 31; --y: 411; --w: 341; --h: 383.9; }
+
+    .showcase { --h: 625; }
+    .fruits { --y: 643; --h: 89; --slots: 7; }
+    .arrows { --y: 739; --h: 124; --slots: 5; --item: 46; }
+    .arrows span:nth-child(n+6) { display: none; }
+
+    .apple-1 { --x: 37; --y: 42.344; --size: 61.039; }
+    .apple-2 { --x: 141; --y: 429.974; --size: 62.528; }
+    .apple-3 { --x: 46; --y: 128.298; --size: 27.393; }
+    .pear-1 { --x: 111; --y: 167.024; --size: 64.648; }
+    .pear-2 { --x: 36; --y: 546.797; --size: 49.677; }
+    .pear-3 { --x: 251; --y: 273.44; --size: 38.108; }
+    .pear-4 { --x: 250; --y: 359.579; --size: 29.262; }
+    .fig-1 { --x: 254; --y: 112.214; --size: 35.093; }
+    .fig-2 { --x: 31; --y: 306.929; --size: 54.969; }
+    .fig-3 { --x: 247; --y: 567.071; --size: 31.988; }
+    .fig-4 { --x: 37; --y: 386.214; --size: 30.745; }
+
+    .wall { --outer: 2; --inner: 1; --gap: 7; }
+    .wall:nth-child(1) { --x: 24; --y: 38; --w: 70; --h: 45; color: var(--blue); }
+    .wall:nth-child(2) { --x: 118.667; --y: 38; --w: 70; --h: 45; color: var(--lilac); }
+    .wall:nth-child(3) { --x: 213.333; --y: 38; --w: 70; --h: 45; color: var(--mint); }
+    .wall:nth-child(4) { --x: 308; --y: 38; --w: 70; --h: 45; color: var(--blue); }
+    .wall:nth-child(5) { --x: 28; --y: 180; --w: 96; --h: 34; color: var(--blue); }
+    .wall:nth-child(6) { --x: 156; --y: 180; --w: 82; --h: 34; color: var(--mint); }
+    .wall:nth-child(7) { --x: 271; --y: 180; --w: 89; --h: 34; color: var(--lilac); }
+    .wall:nth-child(8) { --x: 57; --y: 325; --w: 112; --h: 35; color: var(--lilac); }
+    .wall:nth-child(9) { --x: 201; --y: 325; --w: 120; --h: 35; color: var(--blue); }
+    .wall:nth-child(10) { --x: 36; --y: 463; --w: 65; --h: 50; color: var(--blue); }
+    .wall:nth-child(11) { --x: 142; --y: 452; --w: 94; --h: 46; color: var(--mint); }
+    .wall:nth-child(12) { --x: 289; --y: 463; --w: 65; --h: 50; color: var(--lilac); }
+
+    .dots { --dot: 3.8; --start: 36; --stride: 40.75; }
+    .trail:nth-child(1) { --y: 161; }
+    .trail:nth-child(2) { --y: 295; }
+    .trail:nth-child(3) { --y: 439; }
+    .trail:nth-child(4) { --y: 550; }
+    .trail:nth-child(5) { display: none; }
+    .trail:nth-child(odd) { color: var(--blue); }
+    .trail:nth-child(even) { color: var(--mint); }
+    .trail i:nth-child(3) { --index: 2; }
+    .trail i:nth-child(4) { --index: 3; }
+    .trail i:nth-child(5) { --index: 4; }
+    .trail i:nth-child(6) { --index: 5; }
+    .trail i:nth-child(7) { --index: 6; }
+    .trail i:nth-child(8) { --index: 7; }
+    .trail i:nth-child(9) { --index: 8; }
+
+    .maze { --diameter: 72; }
+    .prizes span:nth-child(1) { --x: 57; --y: 107; }
+    .prizes span:nth-child(2) { --x: 293; --y: 107; }
+    .prizes span:nth-child(3) { --x: 201; --y: 235; }
+    .prizes span:nth-child(4) { --x: 54; --y: 382; }
+    .prizes span:nth-child(5) { --x: 303; --y: 382; }
+    .prizes span:nth-child(6) { --x: 251; --y: 533; }
+    .credit { --x: 24; --y: 681.06; --size: 32; --length: 11.125; }
 }

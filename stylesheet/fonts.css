@@ -1,4 +1,19 @@
-@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+@font-face {
+    font-family: "Pixel Cyr";
+    src: url("../fonts/PixelCyr-Normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Press Start 2P";
+    src: url("../fonts/PressStart2P-Regular.woff2") format("woff2"),
+         url("../fonts/PressStart2P-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+}
 
 body {
     font-family: "Press Start 2P", monospace;
@@ -7,4 +22,13 @@ body {
 
 button, input, textarea, select {
     font: inherit;
+}
+
+/* Фирменное начертание сохраняется и на отдельных буквах заголовка. */
+.cover h1, .cover .cosmo, .cover .cosmo span, .cover .farm, .cover .slogan {
+    font-family: "Press Start 2P", monospace;
+    font-style: normal;
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: 0;
 }
