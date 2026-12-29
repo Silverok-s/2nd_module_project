@@ -66,6 +66,7 @@ img, svg, video {
 .credit {
     overflow: hidden;
     width: calc(var(--length) * 1em);
+    white-space: nowrap;
 }
 
 .sprite, .track span {
