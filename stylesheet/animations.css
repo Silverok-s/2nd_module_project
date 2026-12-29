@@ -657,3 +657,8 @@
         transform: none;
     }
 }
+
+body,
+.pick {
+    cursor: url("../assets/desktop/up.svg") 25 7, auto;
+}
