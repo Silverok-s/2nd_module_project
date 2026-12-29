@@ -658,6 +658,17 @@
     }
 }
 
+.outline {
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+@media (hover: hover) {
+    .pick:hover+.outline {
+        transform: scale(1.05);
+        filter: brightness(1.2);
+    }
+}
+
 body,
 .pick {
     cursor: url("../assets/desktop/up.svg") 25 7, auto;
